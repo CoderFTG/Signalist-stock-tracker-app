@@ -1,12 +1,11 @@
 import TradingViewWidget from '@/components/tradingViewWidget'
-import { Button } from '@/components/ui/button'
 import { HEATMAP_WIDGET_CONFIG, MARKET_DATA_WIDGET_CONFIG, MARKET_OVERVIEW_WIDGET_CONFIG, TOP_STORIES_WIDGET_CONFIG } from '@/lib/constants'
 import React from 'react'
 
 
 export const dynamic = 'force-dynamic';
 
-function Home() {
+function Dashboard() {
   const scriptUrl = `https://s3.tradingview.com/external-embedding/embed-widget-`
   return (
     <div className='flex min-h-screen home-wrapper'>
@@ -50,4 +49,4 @@ function Home() {
   )
 }
 
-export default Home
+export default Dashboard
