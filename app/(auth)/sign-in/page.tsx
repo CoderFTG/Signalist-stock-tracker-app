@@ -32,7 +32,7 @@ const SignIn = () => {
             console.log('Sign in result:', result);
             if(result.success) {
                 toast.success('Signed in successfully!');
-                router.push('/');
+                router.push('/dashboard');
             } else {
                 toast.error('Sign in failed', {
                     description: result.error || 'Failed to sign in. Please check your credentials and try again.'

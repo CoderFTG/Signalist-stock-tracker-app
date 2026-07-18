@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -10,11 +11,13 @@ import FooterLink from "@/components/forms/footerLink";
 import {signUpWithEmail} from "@/lib/actions/auth.actions";
 import {CountrySelectField} from "@/components/forms/countrySelectField";
 import {INVESTMENT_GOALS, PREFERRED_INDUSTRIES, RISK_TOLERANCE_OPTIONS} from "@/lib/constants";
+import NewsletterPreferenceDialog from "@/components/NewsletterPreferenceDialog";
 
 
 
 const SignUp = () => {
     const router = useRouter()
+    const [newsletterEmail, setNewsletterEmail] = useState<string | null>(null);
     const {
         register,
         handleSubmit,
@@ -39,7 +42,8 @@ const SignUp = () => {
             console.log('Sign up result:', result);
             if(result.success) {
                 toast.success('Account created successfully!');
-                router.push('/');
+                // Ask the user about the newsletter before heading to the dashboard.
+                setNewsletterEmail(data.email);
             } else {
                 toast.error('Sign up failed', {
                     description: result.error || 'Failed to create an account. Please try again.'
@@ -150,6 +154,12 @@ const SignUp = () => {
                 </Button>
                 <FooterLink text="Already have an account?" linkText="Sign in" href="/sign-in" />
             </form>
+
+            <NewsletterPreferenceDialog
+                open={newsletterEmail !== null}
+                email={newsletterEmail ?? ''}
+                onComplete={() => router.push('/dashboard')}
+            />
         </>
     )
 }

@@ -5,14 +5,18 @@ export async function middleware(request: NextRequest) {
     const sessionCookie = getSessionCookie(request);
 
     if (!sessionCookie) {
-        return NextResponse.redirect(new URL("/", request.url));
+        return NextResponse.redirect(new URL("/sign-in", request.url));
     }
 
     return NextResponse.next();
 }
 
 export const config = {
+    // Only guard the authenticated app routes. The landing page ("/"),
+    // auth pages and static assets stay public.
     matcher: [
-        '/((?!api|_next/static|_next/image|favicon.ico|sign-in|sign-up|assets).*)',
+        '/dashboard/:path*',
+        '/watchlist/:path*',
+        '/stocks/:path*',
     ],
 };

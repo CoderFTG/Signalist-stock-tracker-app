@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import {WELCOME_EMAIL_TEMPLATE, NEWS_SUMMARY_EMAIL_TEMPLATE} from "@/lib/nodemailer/templates";
+import {buildUnsubscribeUrl} from "@/lib/unsubscribe";
 
 export const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -12,7 +13,9 @@ export const transporter = nodemailer.createTransport({
 export const sendWelcomeEmail = async ({ email, name, intro }: WelcomeEmailData) => {
     const htmlTemplate = WELCOME_EMAIL_TEMPLATE
         .replace('{{name}}', name)
-        .replace('{{intro}}', intro);
+        .replace('{{intro}}', intro)
+        // Wire the placeholder "Unsubscribe" link to a real, signed endpoint.
+        .replace('href="#"', `href="${buildUnsubscribeUrl(email)}"`);
 
     const mailOptions = {
         from: `"Signalist" <signalist@jsmastery.pro>`,
@@ -30,7 +33,9 @@ export const sendNewsSummaryEmail = async (
 ): Promise<void> => {
     const htmlTemplate = NEWS_SUMMARY_EMAIL_TEMPLATE
         .replace('{{date}}', date)
-        .replace('{{newsContent}}', newsContent);
+        .replace('{{newsContent}}', newsContent)
+        // Wire the placeholder "Unsubscribe" link to a real, signed endpoint.
+        .replace('href="#"', `href="${buildUnsubscribeUrl(email)}"`);
 
     const mailOptions = {
         from: `"Signalist News" <signalist@jsmastery.pro>`,

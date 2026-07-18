@@ -506,3 +506,39 @@
 .scrollbar-hide-default::-webkit-scrollbar-thumb:hover {
   background-color: #9095A1;
 }
+
+/* === LANDING PAGE ("/") === */
+@layer utilities {
+  /* Ambient glow backdrop for the hero */
+  .lp-glow {
+    background:
+      radial-gradient(60% 55% at 82% 8%, rgba(253, 212, 88, 0.12), transparent 60%),
+      radial-gradient(50% 50% at 12% 18%, rgba(15, 237, 190, 0.10), transparent 60%),
+      radial-gradient(70% 60% at 50% 100%, rgba(88, 98, 255, 0.08), transparent 65%);
+  }
+  .lp-eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.25em] text-yellow-500;
+  }
+  .lp-card {
+    @apply rounded-xl border border-gray-600 bg-gray-800/60 p-6 transition-colors duration-200 hover:border-yellow-500/40;
+  }
+  .lp-tape-track {
+    @apply flex w-max items-stretch gap-3;
+    animation: lp-marquee 40s linear infinite;
+  }
+  .lp-tape-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+@keyframes lp-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-tape-track {
+    animation: none;
+  }
+}

@@ -11,7 +11,7 @@ const layout = async({children} : {children: React.ReactNode}) => {
     const auth = await getAuth();
     const session = await auth.api.getSession({ headers: await headers() })
 
-    if(session?.user) redirect('/')
+    if(session?.user) redirect('/dashboard')
   return (
     <main className='auth-layout'>
 
